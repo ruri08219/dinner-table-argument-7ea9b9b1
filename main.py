@@ -9,7 +9,22 @@ import tempfile
 ENTRY = "The turkey isn't dry, it's just honest, and if you need a lake of gravy to swallow it, you don't like turkey, you like soup."
 
 
+def validate(entry):
+    """Competition gate: UTF-8 text, a single line, 1-180 chars, not only whitespace."""
+    if not isinstance(entry, str):
+        raise ValueError("entry must be a string")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line (no newline characters)")
+    if not entry.strip():
+        raise ValueError("entry must not be empty or only whitespace")
+    if not 1 <= len(entry) <= 180:
+        raise ValueError(
+            f"entry must be 1-180 characters, got {len(entry)}"
+        )
+
+
 def main():
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir="/output", prefix=".entry-", suffix=".tmp")
     try:
